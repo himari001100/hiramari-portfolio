@@ -1,0 +1,509 @@
+@charset "UTF-8";
+
+html {
+  font-size: 100%;
+}
+body {
+  background-color: #f0f0f0;
+  color: #000;
+  font-size: 0.875rem;
+}
+a {
+  
+  color: inherit;       /* 文字色を親に合わせる */
+  text-decoration: none; /* 下線を消す */
+
+
+}
+
+img {
+  max-width: 100%;
+  vertical-align: bottom;
+}
+li {
+  list-style: none;
+}
+
+.logo {
+  font-family: 'Helvetica Neue', sans-serif; /* 好きなフォントに変更可 */
+  font-size: 2.25rem; /* ロゴらしい大きさに調整 */
+  font-weight: bold; /* 太字でロゴ感 */
+  letter-spacing: 2px; /* 文字間を広めにすると映える */
+}
+
+.logo a {
+  text-decoration: none; /* 下線を消す */
+  color: #000; /* 好きな色 */
+}
+.section-title {
+  font-weight: normal;
+  line-height: 1;
+  margin-bottom: 50px;
+}
+/*
+疑似要素を使って下線を引く
+*/
+.section-title::after {
+  content: "";
+  width: 40px;
+  height: 1px;
+  background-color: #000;
+  display: block;
+}
+/*
+「display: inline-block;」を設定してブロック化することで、
+改行されてmargin-bottomが使用できるようになる
+*/
+.section-title .en {
+  display: block;
+  font-size: 2.25rem;
+  letter-spacing: 0.3em;
+  margin-bottom: 10px;
+}
+.section-title .ja {
+  display: block;
+  font-size: 0.875rem;
+  margin-bottom: 36px;
+}
+/*
+横幅を設定するための共通クラス
+*/
+.wrapper {
+  width: 100%;
+  max-width: 1200px;
+  padding: 0 16px;
+  margin: 0 auto;
+}
+/*-------------------------------------------
+header
+-------------------------------------------*/
+#header {
+  margin: 0 auto;
+  display: flex;
+}
+
+#header .inner.wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+#header .inner {
+  display: flex;
+  align-items: center;
+}
+#header .inner ul {
+  display: flex;
+  align-items: center;
+}
+#header .inner li {
+  margin-right: 30px;
+}
+#header .inner li:last-child {
+  margin-right: 0;
+}
+#header .contact {
+  width: 200px;
+  height: 80px;
+  line-height: 80px;
+  background-color: #000;
+  color: #fff;
+  font-size: 0.75rem;
+  display: inline-block;
+  text-align: center;
+}
+#header .contact:hover {
+  background-color: #333;
+}
+
+
+
+
+/*-------------------------------------------
+Mainvisual
+-------------------------------------------*/
+#mainvisual img {
+  width: 100%;
+  height: 70vh;       /* 高さ調整 */
+  object-fit: cover;  /* はみ出す部分をカット */
+  object-position: center;/* 画像の中心を表示 */
+  display: block;
+  opacity: 0.7;   
+  margin-bottom:50px;
+}
+/*-------------------------------------------
+About
+-------------------------------------------*/
+.about {
+  display: flex;
+  margin: 120px auto;
+}
+.about__img {
+  display: flex;               /* Flexbox化 */
+  justify-content: center;     /* 横方向中央 */
+  align-items: center;         /* 縦方向中央 */
+  width: 60%;                  /* 親の幅 */
+  height: auto;               /* 親の高さを固定して縦中央を有効化 */
+  margin: 0 auto;              /* ページ中央に配置 */
+  overflow: hidden;            /* はみ出す部分を隠す */
+}
+
+.about__img img {
+  width: 60%;                 /* 親幅に合わせる */
+  height: auto;                
+  object-fit: cover;           /* トリミングしながらコンテナを覆う */
+  object-position: 40% 20%;   /* トリミング位置を微調整 */
+  opacity: 0.3;                /* 透明度を指定 */
+  display: block;              /* 余白を消す */
+}
+
+.about__dl dt,
+.about__dl dd {
+  margin: 0;
+  padding: 13px 0; /* 上下の余白 */
+  display: inline-block;
+  vertical-align: top;
+}
+
+
+
+/* 横並びにする */
+.about__dl dt {
+  width: 120px; /* dtの幅を固定 */
+
+}
+
+.about__dl dd {
+  display: inline-block;
+  width: calc(100% - 120px); /* 残り幅 */
+  margin: 0;
+}
+
+/* 下線を引く */
+.about__dl dt,
+.about__dl dd {
+  border-bottom: 1px solid rgba(0,0,0,0.2); /* 細く薄め */
+}
+
+
+.about__text {
+  width: 60%;
+  padding: 5% 5% 0 5%;
+}
+.about__text p {
+  line-height: 2.2;
+  margin-top:20px;
+}
+
+/*-------------------------------------------
+works
+-------------------------------------------*/
+#works {
+  margin-bottom: 120px;
+}
+
+#works .flex {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 10%;
+}
+
+#works .flex .left {
+  width: 48%;
+  margin-top: 100px;
+}
+
+#works .flex .right {
+  width: 48%;
+}
+
+#works .flex .item {
+  margin-bottom: 50px;
+  overflow: hidden; /* ホバーで画像がはみ出さないように */
+}
+
+#works .flex .item:last-child {
+  margin-bottom: 0;
+}
+
+#works .flex .title {
+  font-weight: bold;
+  margin: 0 0 10px 18px;
+  position: relative;
+}
+
+/* 疑似要素でタイトルの横線を引く */
+#works .flex .title::before {
+  content: "";
+  width: 8px;
+  height: 1px;
+  background-color: #000;
+  position: absolute;
+  top: 50%;
+  left: -18px;
+}
+
+/* 画像のスタイル */
+#works .flex .item img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  display: block;
+  transition: transform 0.3s ease, box-shadow 0.3s ease; /* アニメーション */
+}
+
+/* 個別のアイテムにだけホバー効果 */
+#works .flex .item:hover img {
+  transform: scale(1.05); /* 少し拡大 */
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2); /* 浮き上がる影 */
+}
+
+
+/*-------------------------------------------
+skill
+-------------------------------------------*/
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px; /* タグ同士の隙間 */
+  margin-top: 20px;
+}
+
+.skill {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  color: #333;
+  cursor: default;
+  transition: transform 0.2s;
+}
+
+.skill:hover {
+  transform: scale(1.1); /* ちょっと拡大で楽しい動き */
+}
+
+/* 持っている技術 */
+.skill.mastered {
+  background-color: #4caf50; /* 緑 */
+}
+
+/* 勉強中の技術 */
+.skill.learning {
+  background-color: #ff9800; /* オレンジ */
+}
+
+/*-------------------------------------------
+footer
+-------------------------------------------*/
+
+#footer {
+  background-color: #f5f5f5;
+  padding: 20px 10px;
+  text-align: right;
+  font-size: 0.875rem;
+  color: #333;
+  margin-top:50px;
+}
+
+#footer a {
+  color: #333;
+  text-decoration: none;
+}
+
+#footer a:hover {
+  text-decoration: underline;
+}
+
+#footer p {
+  margin: 5px 0;
+}
+
+
+/*-------------------------------------------
+   Furnituredesign
+  -------------------------------------------*/
+.product__logo{
+  margin:30px auto 30px 75px;
+}
+
+
+.product{
+
+  width: 100%;
+  padding: 0 16px;
+  
+}
+
+
+.product h2{
+  margin:30px auto;
+  padding: 0 5%;  
+  font-size:0.875rem;
+}
+
+
+
+.product__page{
+  padding: 0 5%;           /* 左右余白 */
+  display: flex;           /* 左右並び */
+  gap: 60px;               /* 画像とテキストの間隔 */
+}
+
+.product__design img {
+  display: block;   /* 横に並ばず縦に積まれる */
+  margin-bottom: 10px; /* 画像同士の間隔 */
+  width: 100%;      /* 幅をそろえたいとき */
+  height: auto;
+}
+
+
+
+/* 左：画像を半分に */
+.product__page img {
+  width: 40%;     /* 横幅の半分 */
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+  object-fit: cover; /* 縦横比を保ちつつ枠内に収める */
+}
+
+/* 右：テキストも半分に */
+.product__text {
+  width: 50%;     /* 横幅の半分 */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.5rem;
+  text-align: left;
+  font-size:0.875rem;
+}
+
+.product__index{
+  display: grid;
+  grid-template-columns: 150px 1fr; /* 左：dt, 右：dd */
+  row-gap: 15px; /* 段ごとの間隔 */
+}
+
+
+
+
+/*-------------------------------------------
+SP
+-------------------------------------------*/
+@media screen and (max-width: 900px) {
+  .logo {
+    width: auto;
+    margin: 20px 0;
+  }
+  .section-title {
+    margin-bottom: 34px;
+  }
+  .section-title .ja {
+    margin-bottom: 24px;
+  }
+
+  /*-------------------------------------------
+  ヘッダー
+  -------------------------------------------*/
+  #header .inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  #header .contact {
+    display: none;
+  }
+
+  /*-------------------------------------------
+  Mainvisual
+  -------------------------------------------*/
+  #mainvisual {
+    margin: 40px auto 80px;
+  }
+
+  .about {
+    flex-direction: column; /* 画像→テキスト縦並び */
+    margin: 60px auto;
+  }
+
+  .about__img {
+    width: 100%;
+    margin-bottom: 20px;
+  }
+
+  .about__img img {
+    width: 100%;
+    opacity: 0.4;
+  }
+
+  .about__text {
+    width: 100%;
+    padding: 0 5%;
+  }
+
+  /* dt と dd を縦並びに */
+  .about__dl dt,
+  .about__dl dd {
+    display: block;
+    width: 100%;
+    padding: 10px 0;
+    border-bottom: none; /* 元の線を消す */
+  }
+
+  /* dd の下だけ線を引く */
+  .about__dl dd {
+    border-bottom: 1px solid rgba(0,0,0,0.2);
+  }
+
+
+  #works .flex {
+    flex-direction: column; /* 縦並びに変更 */
+    padding: 0 5%;          /* 横の余白を少し狭く */
+  }
+
+  #works .flex .left,
+  #works .flex .right {
+    width: 100%;            /* 左右幅を100%に */
+    margin-top: 50px;       /* 上の余白 */
+  }
+
+  #works .flex .item {
+    margin-bottom: 30px;    /* アイテム間の間隔 */
+  }
+
+
+
+  .skills {
+    display: flex;
+    flex-wrap: wrap; /* 複数行に対応 */
+    gap: 10px;
+  }
+
+  /* 緑3つを1行に収める */
+  .skill.mastered {
+    flex: 0 0 calc(33.33% - 10px); /* 3つ並ぶ幅 */
+  }
+
+  /* オレンジ2つを2行目に収める */
+  .skill.learning {
+    flex: 0 0 ca;
+  }
+  
+  .product__page {
+    flex-direction: column; /* 縦並び */
+    gap: 30px;              /* 間隔 */
+  }
+
+  .product__page img {
+    width: 100%;            /* 横幅いっぱい */
+    margin-bottom: 20px;
+  }
+
+  .product__text {
+    width: 100%;
+  }
+}
+
+
+
+
+  
